@@ -8,5 +8,5 @@ outputs:
   contexts:
     description: "The contexts generated from labels on pull requests"
 runs:
-  using: "node20"
+  using: "node24"
   main: "dist/index.js"

@@ -10,7 +10,19 @@ The behavior of the action depends on the event that triggered the workflow:
   - **unlabeled**: See [Unlabeled workflow](#unlabeled-workflow)
   - else: See [Pull request workflow](#pull-request-workflow)
 - **push**:
-  - **branch=main** or **branch=master**: See [Push to main or master branch workflow](#push-to-main-or-master-branch-workflow)
+  - **branch=main**, **branch=master**, or **tag=v\***: See [Push to main or master branch workflow](#push-to-main-or-master-branch-workflow)
+
+## Required permissions
+
+Workflows that call this action need a token that can list pull requests:
+
+```yaml
+permissions:
+  contents: read
+  pull-requests: read
+```
+
+On `push` to `main`, `master`, or version tags, the action lists labels on all open pull requests. Without `pull-requests: read`, the GitHub API returns `Resource not accessible by integration`.
 
 ## Concepts
 

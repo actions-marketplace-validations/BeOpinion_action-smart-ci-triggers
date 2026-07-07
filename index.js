@@ -24,6 +24,21 @@ function getLabelContext(label) {
   return { environment, region: "eu-west-1", service };
 }
 
+function formatGithubApiError(error) {
+  const message = error.message || String(error);
+  if (
+    message.includes("Resource not accessible by integration") ||
+    error.status === 403
+  ) {
+    return (
+      `${message}\n` +
+      "This action lists open pull requests on push/tag events and requires " +
+      "workflow permissions: pull-requests: read"
+    );
+  }
+  return message;
+}
+
 // Return the contexts based on the label that was removed
 async function onLabelRemoved() {
   const labelRemoved = (
@@ -163,7 +178,7 @@ async function dispatch() {
         core.setFailed("Unsupported event");
     }
   } catch (error) {
-    core.setFailed(error.message);
+    core.setFailed(formatGithubApiError(error));
   }
 }
 

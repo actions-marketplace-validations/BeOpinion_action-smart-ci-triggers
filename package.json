@@ -19,10 +19,10 @@
   },
   "homepage": "https://github.com/BeOpinion/action-smart-ci-triggers#readme",
   "dependencies": {
-    "@actions/core": "^1.10.0",
-    "@actions/github": "^4.0.0"
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.1"
   },
   "devDependencies": {
-    "@vercel/ncc": "^0.33.4"
+    "@vercel/ncc": "^0.44.1"
   }
 }
