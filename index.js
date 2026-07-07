@@ -53,7 +53,7 @@ async function onLabelRemoved() {
   }
 
   const ghApi = github.getOctokit(actionGithubToken);
-  const pullRequests = await ghApi.pulls.list({
+  const pullRequests = await ghApi.rest.pulls.list({
     ...github.context.repo,
     state: "open",
   });
@@ -79,7 +79,7 @@ async function onLabelRemoved() {
 // Return the contexts based on the labels of all open pull requests
 async function onPushMain() {
   const ghApi = github.getOctokit(actionGithubToken);
-  const pullRequests = await ghApi.pulls.list({
+  const pullRequests = await ghApi.rest.pulls.list({
     ...github.context.repo,
     state: "open",
   });
@@ -103,7 +103,7 @@ async function onPushMain() {
 // Return the contexts based on the labels of the current pull request and remove the labels from other pull requests
 async function onPull() {
   const ghApi = github.getOctokit(actionGithubToken);
-  const pullRequests = await ghApi.pulls.list({
+  const pullRequests = await ghApi.rest.pulls.list({
     ...github.context.repo,
     state: "open",
   });
@@ -136,7 +136,7 @@ async function onPull() {
     });
 
     labelsToRemove.forEach((label) =>
-      ghApi.issues.removeLabel({
+      ghApi.rest.issues.removeLabel({
         ...github.context.repo,
         issue_number: pullRequest.number,
         name: label.name,
